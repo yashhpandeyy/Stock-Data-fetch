@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Data Fetcher</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Stock Data Fetcher</h1>
+
+        <form method="POST" class="mt-4">
+            <div class="row">
+                <div class="col-md-3">
+                    <label for="ticker" class="form-label">Ticker Symbol</label>
+                    <input type="text" class="form-control" id="ticker" name="ticker" placeholder="e.g., TSLA" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="start_date" class="form-label">Start Date</label>
+                    <input type="date" class="form-control" id="start_date" name="start_date" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="end_date" class="form-label">End Date</label>
+                    <input type="date" class="form-control" id="end_date" name="end_date" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="interval" class="form-label">Interval</label>
+                    <select class="form-select" id="interval" name="interval">
+                        <option value="1d">Daily</option>
+                        <option value="1wk">Weekly</option>
+                        <option value="1mo">Monthly</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3">Fetch Data</button>
+        </form>
+
+        {% if error %}
+            <div class="alert alert-danger mt-4" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if data %}
+            <div class="mt-5">
+                <h2 class="text-center">Historical Data for {{ ticker }}</h2>
+                <div class="table-responsive">
+                    {{ data | safe }}
+                </div>
+                {# The data_id is passed to the download link to retrieve the correct data from the cache #}
+                <a href="/download_csv/{{ data_id }}" class="btn btn-success mt-3">Download CSV</a>
+            </div>
+        {% endif %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
